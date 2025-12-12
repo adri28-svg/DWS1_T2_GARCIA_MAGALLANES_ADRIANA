@@ -1,0 +1,24 @@
+﻿@model DSW1_T2_GARCIA_MAGALLANES_ADRIANA.Frontend.Models.CreateLoanDto
+
+<h2>Registrar Préstamo</h2>
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label>Libro</label>
+        <select asp-for="BookId" class="form-control">
+            <option value="">Seleccione un libro</option>
+            @foreach (var book in ViewBag.Books)
+            {
+                <option value="@book.Id">@book.Title</option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Nombre del Estudiante</label>
+        <input asp-for="StudentName" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">Registrar</button>
+    <a href="/Loans" class="btn btn-secondary mt-3">Cancelar</a>
+</form>

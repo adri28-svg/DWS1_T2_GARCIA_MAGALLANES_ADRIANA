@@ -1,0 +1,40 @@
+﻿@model List<DSW1_T2_GARCIA_MAGALLANES_ADRIANA.Frontend.Models.LoanDto>
+
+<h2>Lista de Préstamos</h2>
+
+<p>
+    <a class="btn btn-primary" href="/Loans/Create">Registrar Préstamo</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Libro</th>
+            <th>Estudiante</th>
+            <th>Fecha Préstamo</th>
+            <th>Fecha Devolución</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var loan in Model)
+        {
+            <tr>
+                <td>@loan.BookTitle</td>
+                <td>@loan.StudentName</td>
+                <td>@loan.LoanDate.ToShortDateString()</td>
+                <td>@(loan.ReturnDate?.ToShortDateString() ?? "-")</td>
+                <td>@loan.Status</td>
+                <td>
+                    @if (loan.Status == "Prestado")
+                    {
+                        <form method="post" action="/Loans/Return/@loan.Id" style="display:inline;">
+                            <button type="submit" class="btn btn-success btn-sm">Marcar Devuelto</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
